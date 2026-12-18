@@ -1,0 +1,20 @@
+# Build output and release bundles (attach the zip to a GitHub Release instead)
+/target/
+/dist/
+
+# Security audit: holds working proofs of concept for unfixed findings
+/audit/
+
+# Personal notes and local design/agent tooling; not part of the app
+/PRODUCT.md
+/.claude/
+/.agents/
+/.impeccable/
+/skills-lock.json
+
+# TimeLog's own data files, in case a copy ends up here
+log.csv
+tasks.json
+current.json
+*.json.bad
+*.tmp

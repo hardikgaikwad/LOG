@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly, so new advisories surface without a commit
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --component clippy,rustfmt
+      - run: cargo +stable-x86_64-pc-windows-gnu fmt --check
+      - run: cargo +stable-x86_64-pc-windows-gnu clippy --locked --all-targets -- -D warnings
+      - run: cargo +stable-x86_64-pc-windows-gnu test --locked
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-audit --locked
+      - run: cargo audit
