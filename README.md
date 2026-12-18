@@ -4,7 +4,9 @@
 
 A tiny focus timer and time log for Windows. It lives as a small pill in the corner of your screen, grows into a panel when you click it, and writes every session to a plain CSV file on your own PC.
 
-![The panel with a countdown running](docs/panel.png)
+[![Demo: the pill opens into the panel, a 60-minute task runs and logs itself, the pill moves to another display, and the full view shows today and the history](docs/demo.webp)](docs/demo.mp4)
+
+*15 seconds with made-up data. Click it for the full-quality video with sound.*
 
 ## What it does
 
