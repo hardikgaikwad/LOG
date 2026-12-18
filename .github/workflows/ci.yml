@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --component clippy,rustfmt
       - run: cargo +stable-x86_64-pc-windows-gnu fmt --check
       - run: cargo +stable-x86_64-pc-windows-gnu clippy --locked --all-targets -- -D warnings
@@ -23,6 +23,6 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo install cargo-audit --locked
       - run: cargo audit
